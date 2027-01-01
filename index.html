@@ -5,260 +5,240 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100d0f">
-<title>PORTMANHWA — Read Beyond</title>
+<title>PORTMANHWA</title>
 <style>
 :root {
-  --bg:#100d0f;
-  --panel:#191416;
-  --panel2:#24191d;
-  --red:#a9233b;
-  --light:#e9dfe1;
-  --muted:#a99a9e;
-  --line:#302327;
+ --bg:#100d0f;
+ --panel:#191416;
+ --red:#a9233b;
+ --text:#eee4e6;
+ --muted:#a99a9e;
+ --line:#302327;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;background:var(--bg);color:var(--light);
-  font-family:Arial,Helvetica,sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
 }
-button,input {font:inherit}
-button {cursor:pointer}
-header {
-  height:70px;padding:0 6%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--line);
-  position:sticky;top:0;background:#100d0ff2;z-index:5;
-  backdrop-filter:blur(12px);
+header{
+ position:sticky;top:0;z-index:5;
+ background:#100d0ff2;border-bottom:1px solid var(--line);
+ padding:18px 6%;display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
 }
-.logo {font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span {color:#c13b53}
-nav {display:flex;gap:24px}
-nav button {
-  color:var(--muted);background:none;border:0;font-size:13px;
+.logo{font-size:23px;font-weight:900}
+.logo span{color:#c13b53}
+nav{display:flex;gap:17px}
+nav button{
+ background:none;border:0;color:var(--muted);
+ cursor:pointer;font-size:12px;
 }
-nav button:hover,nav button.active {color:#fff}
-.hero {
-  margin:32px auto;width:88%;max-width:1250px;min-height:290px;
-  border-radius:15px;padding:45px;
-  display:flex;flex-direction:column;justify-content:center;
-  background:linear-gradient(90deg,#210e16,#421a28 60%,#24151b);
-  border:1px solid #48212d;
+nav button:hover{color:white}
+.hero{
+ width:88%;max-width:1200px;margin:30px auto;
+ padding:45px;border-radius:14px;
+ background:linear-gradient(110deg,#210e16,#551d30,#211419);
+ border:1px solid #48212d;
 }
-.hero small {color:#d78b99;letter-spacing:4px}
-.hero h1 {font-size:clamp(32px,5vw,57px);margin:15px 0;max-width:650px}
-.hero p {color:#d0bfc3;max-width:480px;line-height:1.7}
-.hero button,.primary {
-  background:var(--red);color:white;border:0;border-radius:6px;
-  padding:12px 20px;font-weight:bold;width:max-content;
+.hero small{color:#e0a0ad;letter-spacing:4px}
+.hero h1{font-size:clamp(30px,5vw,55px);margin:18px 0}
+.hero p{color:#d2bdc2;line-height:1.7}
+button.primary{
+ background:var(--red);border:0;border-radius:6px;
+ padding:12px 19px;color:white;cursor:pointer;
 }
-main {width:88%;max-width:1250px;margin:40px auto}
-.section-head {
-  display:flex;align-items:center;justify-content:space-between;
-  margin:28px 0 18px;gap:12px;
+main{width:88%;max-width:1200px;margin:40px auto}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
 }
-.section-head h2 {font-size:20px;margin:0}
-.search {
-  background:var(--panel);border:1px solid var(--line);
-  padding:12px 15px;border-radius:7px;color:white;
-  width:260px;outline:none;
+.search{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:7px;padding:12px;color:white;
+ width:260px;max-width:100%;
 }
-.search:focus {border-color:var(--red)}
-.filters {display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-.filter {
-  background:var(--panel);border:1px solid var(--line);
-  color:var(--muted);padding:9px 15px;border-radius:20px;
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.filter{
+ background:var(--panel);border:1px solid var(--line);
+ color:var(--muted);padding:9px 15px;border-radius:20px;
+ cursor:pointer;
 }
-.filter.active {background:#632033;color:white;border-color:#8f3049}
-.grid {
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;
+.filter.active{background:#672137;color:white}
+.grid{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:19px;
 }
-.card {min-width:0;cursor:pointer}
-.cover {
-  width:100%;aspect-ratio:3/4;object-fit:cover;
-  border-radius:8px;background:#302027;
-  border:1px solid var(--line);
+.card{cursor:pointer;min-width:0}
+.cover{
+ width:100%;aspect-ratio:3/4;object-fit:cover;
+ border-radius:8px;background:#302027;
 }
-.card h3 {font-size:14px;margin:10px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card p {font-size:12px;color:var(--muted);margin:0}
-.card:hover .cover {border-color:#b52e49}
-.empty {color:var(--muted);padding:35px 0;text-align:center}
-footer {
-  border-top:1px solid var(--line);padding:35px 6%;
-  color:var(--muted);font-size:12px;text-align:center;margin-top:65px;
+.card h3{font-size:14px;margin:9px 0 5px}
+.card p{font-size:12px;color:var(--muted)}
+.card:hover .cover{outline:1px solid #c13b53}
+.empty{padding:30px;color:var(--muted);text-align:center}
+.hidden{display:none!important}
+footer{
+ border-top:1px solid var(--line);text-align:center;
+ padding:35px;color:var(--muted);margin-top:60px;
 }
-.modal {
-  position:fixed;inset:0;background:#000c;z-index:10;
-  display:none;align-items:center;justify-content:center;padding:18px;
+.modal{
+ display:none;position:fixed;inset:0;background:#000d;
+ z-index:10;align-items:center;justify-content:center;padding:18px;
 }
-.modal.show {display:flex}
-.dialog {
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;padding:24px;max-width:460px;width:100%;
-  position:relative;
+.modal.show{display:flex}
+.dialog{
+ position:relative;background:var(--panel);
+ border:1px solid var(--line);border-radius:12px;
+ padding:24px;max-width:440px;width:100%;
 }
-.dialog img {width:125px;aspect-ratio:3/4;object-fit:cover;float:left;margin:0 18px 12px 0;border-radius:7px}
-.dialog h2 {margin-top:5px}
-.dialog p {color:var(--muted);font-size:13px;line-height:1.6}
-.close {position:absolute;right:15px;top:12px;background:none;border:0;color:white;font-size:23px}
-.dialog .primary {margin-top:12px}
-.hidden {display:none!important}
-@media(max-width:850px) {
-  .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  nav {gap:12px}
+.dialog img{
+ width:120px;aspect-ratio:3/4;object-fit:cover;
+ float:left;margin:0 18px 12px 0;border-radius:7px;
 }
-@media(max-width:560px) {
-  header {height:auto;min-height:65px;padding:14px 5%;flex-wrap:wrap;gap:12px}
-  .logo {font-size:20px}
-  nav {width:100%;justify-content:space-between;gap:5px}
-  nav button {font-size:11px;padding:6px 0}
-  .hero {width:92%;padding:27px 21px;min-height:245px;margin-top:20px}
-  main {width:92%;margin-top:28px}
-  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-  .search {width:100%}
-  .section-head {align-items:flex-start;flex-direction:column}
+.dialog p{color:var(--muted);font-size:13px;line-height:1.6}
+.close{
+ position:absolute;right:15px;top:10px;
+ background:none;border:0;color:white;font-size:25px;
+}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ header{padding:15px 5%}
+ nav{width:100%;justify-content:space-between;gap:4px}
+ nav button{font-size:10px}
+ .hero,main{width:92%}
+ .hero{padding:28px 20px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ .search{width:100%}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">PORT<span>MANHWA</span></div>
-  <nav>
-    <button class="active" onclick="setPage('home',this)">HOME</button>
-    <button onclick="setPage('latest',this)">LATEST</button>
-    <button onclick="setPage('popular',this)">POPULAR</button>
-    <button onclick="setPage('favorites',this)">FAVORITES ♡</button>
-  </nav>
+ <div class="logo">PORT<span>MANHWA</span></div>
+ <nav>
+  <button onclick="changePage('home')">HOME</button>
+  <button onclick="changePage('latest')">LATEST</button>
+  <button onclick="changePage('popular')">POPULAR</button>
+  <button onclick="changePage('favorites')">FAVORITES ♡</button>
+ </nav>
 </header>
 
 <section class="hero">
-  <small>WELCOME TO PORTMANHWA</small>
-  <h1>ENTER THE WORLD OF MANHWA.</h1>
-  <p>Discover new stories, explore different worlds and find your next favorite.</p>
-  <button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">EXPLORE NOW →</button>
+ <small>WELCOME TO PORTMANHWA</small>
+ <h1>ENTER THE WORLD OF MANHWA.</h1>
+ <p>Discover stories beyond imagination.</p>
+ <button class="primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">EXPLORE NOW →</button>
 </section>
 
 <main id="library">
-  <div class="section-head">
-    <h2 id="heading">DISCOVER MANHWA</h2>
-    <input id="search" class="search" placeholder="Search manhwa..." oninput="render()">
-  </div>
+ <div class="heading">
+  <h2 id="heading">DISCOVER MANHWA</h2>
+  <input class="search" id="search" placeholder="Search manhwa..." oninput="render()">
+ </div>
 
-  <div class="filters" id="filters">
-    <button class="filter active" onclick="setGenre('All',this)">All</button>
-    <button class="filter" onclick="setGenre('Romance',this)">Romance</button>
-    <button class="filter" onclick="setGenre('Action',this)">Action</button>
-    <button class="filter" onclick="setGenre('Fantasy',this)">Fantasy</button>
-    <button class="filter" onclick="setGenre('Drama',this)">Drama</button>
-    <button class="filter" onclick="setGenre('BL',this)">BL</button>
-  </div>
+ <div class="filters">
+  <button class="filter active" onclick="setGenre('All',this)">All</button>
+  <button class="filter" onclick="setGenre('Romance',this)">Romance</button>
+  <button class="filter" onclick="setGenre('Action',this)">Action</button>
+  <button class="filter" onclick="setGenre('Fantasy',this)">Fantasy</button>
+  <button class="filter" onclick="setGenre('Drama',this)">Drama</button>
+  <button class="filter" onclick="setGenre('BL',this)">BL</button>
+ </div>
 
-  <div class="grid" id="cards"></div>
-  <div class="empty hidden" id="empty">No manhwa found.</div>
+ <div class="grid" id="cards"></div>
+ <div class="empty hidden" id="empty">No manhwa found.</div>
 </main>
 
 <footer>
-  <div class="logo">PORT<span>MANHWA</span></div>
-  <p>READ BEYOND THE STORY.</p>
-  <p>© 2027 PORTMANHWA. All rights reserved.</p>
+ <div class="logo">PORT<span>MANHWA</span></div>
+ <p>READ BEYOND THE STORY.</p>
+ <p>© 2027 PORTMANHWA</p>
 </footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="dialog">
-    <button class="close" onclick="closeModal()">×</button>
-    <img id="detailCover" src="" alt="Cover">
-    <h2 id="detailTitle"></h2>
-    <p id="detailGenre"></p>
-    <p id="detailDesc"></p>
-    <button class="primary" id="favButton" onclick="toggleFavorite()">♡ Add to favorites</button>
-    <div style="clear:both"></div>
-  </div>
+ <div class="dialog">
+  <button class="close" onclick="closeModal()">×</button>
+  <img id="detailCover" src="" alt="Cover">
+  <h2 id="detailTitle"></h2>
+  <p id="detailGenre"></p>
+  <p id="detailDesc"></p>
+  <button class="primary" id="favButton" onclick="toggleFavorite()">♡ Add to favorites</button>
+  <div style="clear:both"></div>
+ </div>
 </div>
 
 <script>
-const manhwa = [
- {id:1,title:"Moonlight Promise",genre:"Romance",status:"Ongoing",desc:"A mysterious story of fate, secrets and love.",cover:"https://placehold.co/400x560/30202b/ffffff?text=Moonlight",popular:95},
- {id:2,title:"Red Veil",genre:"Fantasy",status:"Ongoing",desc:"A fantasy journey into a world of hidden powers.",cover:"https://placehold.co/400x560/57202f/ffffff?text=Red+Veil",popular:90},
- {id:3,title:"Last Wish",genre:"Drama",status:"Completed",desc:"A story about choices and unexpected destinies.",cover:"https://placehold.co/400x560/393039/ffffff?text=Last+Wish",popular:85},
- {id:4,title:"Crimson Blade",genre:"Action",status:"Ongoing",desc:"An adventure through a dangerous fantasy world.",cover:"https://placehold.co/400x560/4a2026/ffffff?text=Crimson",popular:99},
- {id:5,title:"Winter Letters",genre:"Romance",status:"Completed",desc:"Two people discover the meaning of a forgotten letter.",cover:"https://placehold.co/400x560/34394a/ffffff?text=Winter",popular:80},
- {id:6,title:"Silent Star",genre:"BL",status:"Ongoing",desc:"An original fictional story about two people.",cover:"https://placehold.co/400x560/332a42/ffffff?text=Silent+Star",popular:88}
+const manhwa=[
+ {id:1,title:"Moonlight Promise",genre:"Romance",desc:"A mysterious story of fate and love.",cover:"https://placehold.co/400x560/30202b/ffffff?text=Moonlight",popular:95},
+ {id:2,title:"Red Veil",genre:"Fantasy",desc:"A fantasy journey into a world of hidden powers.",cover:"https://placehold.co/400x560/57202f/ffffff?text=Red+Veil",popular:90},
+ {id:3,title:"Last Wish",genre:"Drama",desc:"A story about choices and destinies.",cover:"https://placehold.co/400x560/393039/ffffff?text=Last+Wish",popular:85},
+ {id:4,title:"Crimson Blade",genre:"Action",desc:"An adventure through a dangerous world.",cover:"https://placehold.co/400x560/4a2026/ffffff?text=Crimson",popular:99},
+ {id:5,title:"Winter Letters",genre:"Romance",desc:"Two people discover a forgotten letter.",cover:"https://placehold.co/400x560/34394a/ffffff?text=Winter",popular:80},
+ {id:6,title:"Silent Star",genre:"BL",desc:"An original fictional story.",cover:"https://placehold.co/400x560/332a42/ffffff?text=Silent+Star",popular:88}
 ];
 
-let page = "home";
-let genre = "All";
-let selected = null;
-let favorites = JSON.parse(localStorage.getItem("portFavorites") || "[]");
+let page="home",genre="All",selected=null;
+let favorites=JSON.parse(localStorage.getItem("portFavorites")||"[]");
 
-function render() {
- const query = document.getElementById("search").value.toLowerCase().trim();
- let list = [...manhwa];
-
- if(page==="favorites") list=list.filter(m=>favorites.includes(m.id));
- if(page==="latest") list.reverse();
- if(page==="popular") list.sort((a,b)=>b.popular-a.popular);
- if(genre!=="All") list=list.filter(m=>m.genre===genre);
- list=list.filter(m=>m.title.toLowerCase().includes(query));
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=[...manhwa];
+ if(page==="favorites")list=list.filter(m=>favorites.includes(m.id));
+ if(page==="latest")list.reverse();
+ if(page==="popular")list.sort((a,b)=>b.popular-a.popular);
+ if(genre!=="All")list=list.filter(m=>m.genre===genre);
+ list=list.filter(m=>m.title.toLowerCase().includes(q));
 
  document.getElementById("cards").innerHTML=list.map(m=>`
-  <article class="card" onclick="openModal(${m.id})">
-   <img class="cover" src="${m.cover}" alt="${m.title}" loading="lazy">
-   <h3>${m.title}</h3>
-   <p>${m.genre} · ${m.status}</p>
-  </article>
- `).join("");
+ <article class="card" onclick="openModal(${m.id})">
+ <img class="cover" src="${m.cover}" alt="${m.title}">
+ <h3>${m.title}</h3><p>${m.genre}</p>
+ </article>`).join("");
 
- document.getElementById("empty").classList.toggle("hidden",list.length!==0);
+ document.getElementById("empty").classList.toggle("hidden",list.length>0);
  document.getElementById("heading").textContent=
-  page==="favorites"?"YOUR FAVORITES":
-  page==="latest"?"LATEST UPDATES":
-  page==="popular"?"POPULAR MANHWA":"DISCOVER MANHWA";
+ page==="favorites"?"YOUR FAVORITES":
+ page==="latest"?"LATEST UPDATES":
+ page==="popular"?"POPULAR MANHWA":"DISCOVER MANHWA";
 }
 
-function setPage(value,button) {
- page=value;
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
+function changePage(p){
+ page=p;
  render();
 }
-
-function setGenre(value,button) {
- genre=value;
- document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
+function setGenre(g,b){
+ genre=g;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
  render();
 }
-
-function openModal(id) {
+function openModal(id){
  selected=manhwa.find(m=>m.id===id);
  document.getElementById("detailCover").src=selected.cover;
  document.getElementById("detailTitle").textContent=selected.title;
- document.getElementById("detailGenre").textContent=selected.genre+" · "+selected.status;
+ document.getElementById("detailGenre").textContent=selected.genre;
  document.getElementById("detailDesc").textContent=selected.desc;
- updateFavButton();
+ updateFav();
  document.getElementById("modal").classList.add("show");
 }
-
-function closeModal() {
+function closeModal(){
  document.getElementById("modal").classList.remove("show");
 }
-
-function updateFavButton() {
- const saved=favorites.includes(selected.id);
+function updateFav(){
  document.getElementById("favButton").textContent=
- saved?"♥ Remove from favorites":"♡ Add to favorites";
+ favorites.includes(selected.id)?"♥ Remove from favorites":"♡ Add to favorites";
 }
-
-function toggleFavorite() {
- if(favorites.includes(selected.id)) {
-  favorites=favorites.filter(id=>id!==selected.id);
- } else {
-  favorites.push(selected.id);
- }
+function toggleFavorite(){
+ if(favorites.includes(selected.id))
+ favorites=favorites.filter(x=>x!==selected.id);
+ else favorites.push(selected.id);
  localStorage.setItem("portFavorites",JSON.stringify(favorites));
- updateFavButton();
- render();
+ updateFav();render();
 }
-
 render();
 </script>
 </body>
