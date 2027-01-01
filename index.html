@@ -253,3 +253,20 @@ render();
     SUPABASE_PUBLISHABLE_KEY
   );
 </script>
+<script>
+async function loadManga() {
+  const { data, error } = await supabaseClient
+    .from('manga')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Manga loading error:', error);
+    return;
+  }
+
+  console.log('PORTMANHWA manga:', data);
+}
+
+loadManga();
+</script>
